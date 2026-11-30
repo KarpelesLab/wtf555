@@ -11,7 +11,7 @@ use ieee.std_logic_1164.all;
 
 entity wtf555_sync is
   generic (
-    STAGES : positive  := 2;
+    STAGES : positive range 2 to 8 := 2;
     INIT   : std_logic := '0'
   );
   port (
@@ -22,7 +22,7 @@ entity wtf555_sync is
 end entity wtf555_sync;
 
 architecture rtl of wtf555_sync is
-  signal ff : std_logic_vector(STAGES downto 0) := (others => INIT);
+  signal ff : std_logic_vector(STAGES - 1 downto 0) := (others => INIT);
   attribute async_reg       : string;
   attribute async_reg of ff : signal is "true";
   attribute shreg_extract       : string;
@@ -31,10 +31,10 @@ begin
   process (clk)
   begin
     if rising_edge(clk) then
-      ff <= ff(STAGES - 1 downto 0) & d;
+      ff <= ff(STAGES - 2 downto 0) & d;
     end if;
   end process;
-  q <= ff(STAGES);
+  q <= ff(STAGES - 1);
 end architecture rtl;
 
 -------------------------------------------------------------------------------
